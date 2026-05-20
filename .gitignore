@@ -38,3 +38,5 @@ __screenshots__/
 # Vite
 *.timestamp-*-*.mjs
 /src/components/charts/GaodeMap.vue
+
+pnpm-lock.yaml

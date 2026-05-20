@@ -6,9 +6,13 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      component: DashBoard
+      component: DashBoard,
+      meta: { title: '交通态势-数据大屏' }
     }
   ]
 })
-
+router.beforeEach((to, from) => {
+  document.title = to.meta.title || '交通态势系统'
+  return true
+})
 export default router

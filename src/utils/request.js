@@ -1,8 +1,9 @@
 import axios from 'axios'
-// 开发环境：本地Flask地址 | 生产环境：运行npm run build的时候自动替换为线上接口地址
-const baseURL = process.env.NODE_ENV === 'development'
-  ? 'http://localhost:9999'  // 开发环境-本地地址
-  : 'http://192.168.1.86:9999' // 生产环境-线上地址（替换成你的真实地址）
+// 生产环境和开发环境请求不同API。
+const baseURL =
+  import.meta.env.DEV
+    ? 'http://localhost:8080' // 开发环境
+    : 'https://859707243.xyz:21358' // 生产环境
 
 
 // 1. 创建axios实例（只做基础配置，不在headers中写死Token）
